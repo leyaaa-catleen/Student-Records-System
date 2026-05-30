@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.studentrecordsystem.HelloController"
+      prefWidth="800"
+      prefHeight="600"
+      spacing="0"
+      style="-fx-background-color: #FFF0F5; -fx-font-family: 'Segoe UI';">
+
+    <HBox alignment="CENTER_LEFT"
+          style="-fx-background-color: #880E4F;"
+          minHeight="70">
+        <padding><Insets top="16" bottom="16" left="28" right="28"/></padding>
+        <VBox spacing="3">
+            <Label text="Student Information Management System"
+                   style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Label text="Institutional Registry Database Terminal"
+                   style="-fx-text-fill: #F8BBD0; -fx-font-size: 12px;"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <padding><Insets top="16" bottom="16" left="16" right="16"/></padding>
+
+        <VBox spacing="14" prefWidth="265"
+              style="-fx-background-color: white; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #F48FB1; -fx-border-width: 1;">
+            <padding><Insets top="22" bottom="22" left="20" right="20"/></padding>
+
+            <Label text="Student Details"
+                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #880E4F;"/>
+
+            <VBox spacing="5">
+                <Label text="Full Name"
+                       style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #555555;"/>
+                <TextField fx:id="txtName"
+                           promptText="e.g., Almoradie, Aleya C."
+                           prefHeight="36"
+                           style="-fx-background-color: #FFF5F8; -fx-border-color: #F8BBD0; -fx-border-radius: 6; -fx-background-radius: 6; -fx-font-size: 13px; -fx-padding: 0 10 0 10;"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Course / Program"
+                       style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #555555;"/>
+                <TextField fx:id="txtCourse"
+                           promptText="e.g., BSIT"
+                           prefHeight="36"
+                           style="-fx-background-color: #FFF5F8; -fx-border-color: #F8BBD0; -fx-border-radius: 6; -fx-background-radius: 6; -fx-font-size: 13px; -fx-padding: 0 10 0 10;"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Year Level"
+                       style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #555555;"/>
+                <ChoiceBox fx:id="cbYear"
+                           prefWidth="225"
+                           prefHeight="36"
+                           style="-fx-background-color: #FFF5F8; -fx-border-color: #F8BBD0; -fx-border-radius: 6; -fx-background-radius: 6; -fx-font-size: 13px;"/>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <VBox spacing="9">
+                <Button fx:id="btnAdd"
+                        text="Add"
+                        onAction="#addStudent"
+                        prefWidth="225" prefHeight="38"
+                        style="-fx-background-color: #D81B60; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 7; -fx-cursor: hand;"/>
+                <Button fx:id="btnUpdate"
+                        text="Update"
+                        onAction="#updateStudent"
+                        prefWidth="225" prefHeight="38"
+                        style="-fx-background-color: #AD1457; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 7; -fx-cursor: hand;"/>
+                <Button fx:id="btnDelete"
+                        text="Delete"
+                        onAction="#deleteStudent"
+                        prefWidth="225" prefHeight="38"
+                        style="-fx-background-color: #4A148C; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 7; -fx-cursor: hand;"/>
+                <Button fx:id="btnClear"
+                        text="Clear"
+                        onAction="#clearFields"
+                        prefWidth="225" prefHeight="38"
+                        style="-fx-background-color: #F48FB1; -fx-text-fill: #880E4F; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 7; -fx-cursor: hand;"/>
+            </VBox>
+        </VBox>
+
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+
+            <Label text="Student Records Table"
+                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #880E4F;"/>
+
+            <TableView fx:id="table" VBox.vgrow="ALWAYS"
+                       style="-fx-background-color: white; -fx-border-color: #F8BBD0; -fx-border-width: 1; -fx-background-radius: 10; -fx-border-radius: 10;">
+                <columns>
+                    <TableColumn fx:id="colId"     text="ID"     prefWidth="60"
+                                 style="-fx-alignment: CENTER;"/>
+                    <TableColumn fx:id="colName"   text="Name"  prefWidth="190"/>
+                    <TableColumn fx:id="colCourse" text="Course"     prefWidth="130"/>
+                    <TableColumn fx:id="colYear"   text="Year Level" prefWidth="115"
+                                 style="-fx-alignment: CENTER;"/>
+                </columns>
+                <placeholder>
+                    <Label text="No records available."
+                           style="-fx-text-fill: #AD1457; -fx-font-size: 13px;"/>
+                </placeholder>
+            </TableView>
+        </VBox>
+    </HBox>
+</VBox>
